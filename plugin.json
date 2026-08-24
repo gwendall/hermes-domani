@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "domani",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Give Hermes agents domains, professional mailboxes, and authenticated inbound-email workflows through Domani.",
   "author": {
     "name": "Domani",

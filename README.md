@@ -28,7 +28,7 @@ Hermes 0.20.5 is the first tagged release with the portable Agent Plugins v1
 loader used by this package. Restart Hermes after enabling the plugin.
 Production deployments can pin the
 exact release commit with `--ref <40-character-commit-sha>`; use the commit
-attached to the [v1.0.0 release](https://github.com/gwendall/hermes-domani/releases/tag/v1.0.0).
+attached to the [latest release](https://github.com/gwendall/hermes-domani/releases/latest).
 
 ## Authenticate without exposing a token
 
@@ -45,16 +45,29 @@ Hermes, `mcp.json`, a prompt, shell arguments, or repository files.
 
 ## Prove the email loop
 
-Ask Hermes:
+First ask Hermes:
 
-> Use Domani to create my free @domani.run inbox. Then ask me for my webhook
-> URL and whether it needs Authorization or X-API-Key, configure it, and run a
-> webhook test. Do not suggest a custom domain until the test succeeds.
+> Use Domani to create my free @domani.run inbox, report its address, then stop
+> before configuring a secret-bearing webhook.
 
-Domani encrypts supported destination-header values at rest and never returns
-them from the API. Keep the value in your own environment or secret manager;
-never paste it into a prompt. After the test passes, send one real email to the
-new address and verify the destination receives it.
+If the receiver requires `Authorization`, configure and test it yourself in a
+local terminal. Replace the address and URL, but keep the value out of the
+command line and model context:
+
+```bash
+read -rsp 'Webhook sender key: ' HERMES_WEBHOOK_KEY; echo
+export HERMES_WEBHOOK_AUTH="Bearer $HERMES_WEBHOOK_KEY"
+npx -y domani-cli@0.4.49 email webhook agent@domani.run \
+  --url 'https://your-receiver.example/inbound' \
+  --authorization-env HERMES_WEBHOOK_AUTH
+npx -y domani-cli@0.4.49 email webhook-test agent@domani.run
+unset HERMES_WEBHOOK_KEY HERMES_WEBHOOK_AUTH
+```
+
+Use `--api-key-env` instead when the destination expects `X-API-Key`. Domani
+encrypts supported header values at rest and never returns them from the API.
+After the test passes, send one real email to the new address and verify the
+destination receives it.
 
 ## What enabling grants
 

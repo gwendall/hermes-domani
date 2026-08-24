@@ -27,10 +27,13 @@ unavailable.
    credentials from the operating-system keychain.
 5. Immediately after first authentication, call `get_activation`. If the
    account has no product milestone, guide it to one result: create the free
-   @domani.run inbox, ask for the webhook URL and optional Authorization or
-   X-API-Key requirement, configure the webhook, then run its test. Do not
-   browse unrelated tools or propose a custom domain before that test succeeds.
-   Discovery reads and authentication are setup, not activation.
+   @domani.run inbox and report its address. A non-secret webhook URL may be
+   configured through MCP, but never ask for or pass an Authorization or
+   X-API-Key value through chat or an MCP argument. Direct the operator to the
+   environment-variable CLI procedure in `references/email.md`, then run the
+   webhook test after they confirm configuration. Do not browse unrelated tools
+   or propose a custom domain before that test succeeds. Discovery reads and
+   authentication are setup, not activation.
 
 Read [references/safety.md](references/safety.md) before any purchase, external
 message, permission change, DNS replacement, transfer, or deletion.

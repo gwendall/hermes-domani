@@ -40,9 +40,22 @@ webhook test. Discovery reads and authentication are setup, not activation.
   optional `Authorization` or `X-API-Key` header. Domani encrypts these values
   at rest, sends them on inbound deliveries and webhook tests, and returns only
   `header_names`. Replace the headers explicitly, or send an empty object to
-  clear them; never paste the secret into chat or logs. In the CLI, keep the
-  value in an environment variable and run `domani email webhook-test
-  user@domain` after configuration.
+  clear them. Never ask for, accept, or pass the secret through chat or an MCP
+  tool argument. Tell the operator to configure it in their own terminal:
+
+  ```bash
+  read -rsp 'Webhook sender key: ' HERMES_WEBHOOK_KEY; echo
+  export HERMES_WEBHOOK_AUTH="Bearer $HERMES_WEBHOOK_KEY"
+  npx -y domani-cli@0.4.49 email webhook user@domain \
+    --url 'https://receiver.example/inbound' \
+    --authorization-env HERMES_WEBHOOK_AUTH
+  npx -y domani-cli@0.4.49 email webhook-test user@domain
+  unset HERMES_WEBHOOK_KEY HERMES_WEBHOOK_AUTH
+  ```
+
+  For `X-API-Key`, use `--api-key-env HERMES_WEBHOOK_KEY` and omit the bearer
+  wrapper. Resume the MCP workflow only after the operator confirms that this
+  local step succeeded.
 - Use a narrow mailbox grant or scoped, expiring token for each agent.
 - Give humans and agents separate principals so actions remain attributable.
 - Do not grant send/delete/admin permissions when read or draft access suffices.

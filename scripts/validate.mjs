@@ -14,7 +14,7 @@ const plugin = parse("plugin.json");
 const mcp = parse("mcp.json");
 
 if (plugin.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json") fail("unsupported plugin schema");
-if (plugin.name !== "domani" || plugin.version !== "1.0.0") fail("unexpected plugin identity");
+if (plugin.name !== "domani" || plugin.version !== "1.0.1") fail("unexpected plugin identity");
 if (mcp.$schema !== "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json") fail("unsupported MCP schema");
 
 const server = mcp.mcpServers?.domani;
