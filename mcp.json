@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "domani": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "domani-cli@0.4.49",
+        "mcp",
+        "serve"
+      ]
+    }
+  }
+}

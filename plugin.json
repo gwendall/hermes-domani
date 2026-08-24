@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "domani",
+  "version": "1.0.0",
+  "description": "Give Hermes agents domains, professional mailboxes, and authenticated inbound-email workflows through Domani.",
+  "author": {
+    "name": "Domani",
+    "url": "https://domani.run"
+  },
+  "homepage": "https://domani.run/integrations/hermes-agent",
+  "repository": "https://github.com/gwendall/hermes-domani",
+  "license": "MIT",
+  "keywords": [
+    "hermes-agent",
+    "email",
+    "mailbox",
+    "domains",
+    "mcp"
+  ]
+}
